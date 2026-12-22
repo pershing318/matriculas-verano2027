@@ -4,23 +4,40 @@ from datetime import datetime
 import os
 import io
 import urllib.parse
+import base64
 
 # ==========================================
 # CONFIGURACIÓN GENERAL (EDITABLE)
 # ==========================================
 NOMBRE_ACADEMIA = "Pershing Robots"
-NUMERO_WHATSAPP = "51918807368"  # 51 + número real de WhatsApp
+NUMERO_WHATSAPP = "51999888777"  # <-- Cambia aquí por tu número real de WhatsApp (mantén el 51)
 NOMBRE_TITULAR_YAPE = "Pershing Robots"
 CLAVE_ADMIN = "tech2027"         # Contraseña del panel admin
 ARCHIVO_DB = "base_datos_alumnos.csv"
 ARCHIVO_QR = "qr.png"            # Coincide con el archivo en tu GitHub
+ARCHIVO_LOGO = "logo.webp"       # Tu logo oficial en GitHub
 
 st.set_page_config(
     page_title=f"{NOMBRE_ACADEMIA} | Matrículas Verano 2027",
-    page_icon="🤖",
+    page_icon=ARCHIVO_LOGO if os.path.exists(ARCHIVO_LOGO) else "🤖",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+# Función para cargar imágenes locales nítidas en base64 (.webp, .png, .jpg)
+def cargar_img_html(ruta_archivo, url_respaldo):
+    if os.path.exists(ruta_archivo):
+        with open(ruta_archivo, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        ruta_lower = ruta_archivo.lower()
+        if ruta_lower.endswith(".png"):
+            ext = "png"
+        elif ruta_lower.endswith(".webp"):
+            ext = "webp"
+        else:
+            ext = "jpeg"
+        return f"data:image/{ext};base64,{b64}"
+    return url_respaldo
 
 # ==========================================
 # DISEÑO VISUAL PRO (DARK + NEÓN + CONFIANZA)
@@ -111,10 +128,15 @@ st.markdown("""
         overflow: hidden;
         margin-bottom: 10px;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .curso-card:hover {
+        transform: translateY(-4px);
+        border-color: #38bdf8;
     }
     .curso-img {
         width: 100%;
-        height: 195px;
+        height: 220px;
         object-fit: cover;
         border-bottom: 2px solid rgba(56, 189, 248, 0.35);
     }
@@ -187,13 +209,13 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# CATÁLOGO ACTUALIZADO (IMÁGENES + PRECIOS)
+# CATÁLOGO DE CURSOS (FOTOS + REQUISITOS + PRECIOS)
 # ==========================================
 CURSOS = {
     "🧊 Diseño e Impresión 3D": {
         "tag": "DESDE 11 AÑOS • MÁS ACCESIBLE",
-        "img": "https://images.unsplash.com/photo-1631541909061-71e349d1f203?auto=format&fit=crop&w=900&q=80",
-        "resumen": "Modela tus propias creaciones en 3D desde cero y llévalas al mundo real en nuestras impresoras.",
+        "img": cargar_img_html("impresion3d.jpg", "https://images.unsplash.com/photo-1631541909061-71e349d1f203?auto=format&fit=crop&w=900&q=80"),
+        "resumen": "Modela tus propias creaciones en 3D desde cero y míralas cobrar vida en nuestras impresoras.",
         "precio_mes": "S/ 150 / mes",
         "precio_normal": "S/ 210 + Matrícula",
         "edad_min": 11,
@@ -207,7 +229,7 @@ CURSOS = {
     },
     "🧠 Inteligencia Artificial": {
         "tag": "TENDENCIA 2027",
-        "img": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+        "img": cargar_img_html("ia.jpg", "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80"),
         "resumen": "Domina herramientas de IA generativa, creación de asistentes y automatización creativa.",
         "precio_mes": "S/ 230 / mes",
         "precio_normal": "S/ 290 + Matrícula",
@@ -222,7 +244,7 @@ CURSOS = {
     },
     "🤖 Robótica Aplicada": {
         "tag": "¡TE LLEVAS UN ROBOT CADA MES!",
-        "img": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
+        "img": cargar_img_html("robotica.jpg", "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"),
         "resumen": "Construye, cablea y programa circuitos reales. Cada mes armas y te llevas tu propio robot.",
         "precio_mes": "S/ 280 / mes",
         "precio_normal": "S/ 350 + Matrícula",
@@ -237,7 +259,7 @@ CURSOS = {
     },
     "🐍 Programación en Python": {
         "tag": "NIVEL AVANZADO • FULL CÓDIGO",
-        "img": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+        "img": cargar_img_html("python.jpg", "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"),
         "resumen": "Aprende el lenguaje de programación más demandado del mundo creando videojuegos y aplicaciones reales.",
         "precio_mes": "S/ 320 / mes",
         "precio_normal": "S/ 390 + Matrícula",
@@ -253,7 +275,7 @@ CURSOS = {
 }
 
 # ==========================================
-# BASE DE DATOS LOCAL (CSV / EXCEL)
+# BASE DE DATOS LOCAL
 # ==========================================
 def guardar_registro(datos: dict):
     df_nuevo = pd.DataFrame([datos])
@@ -268,19 +290,30 @@ def cargar_registros() -> pd.DataFrame:
     return pd.DataFrame(columns=["Fecha", "Alumno", "Edad", "WhatsApp", "Curso", "Turno", "Opcion", "Red_Social"])
 
 # ==========================================
-# 1. BARRA DE URGENCIA Y HERO
+# 1. BARRA DE URGENCIA Y HERO CON LOGO
 # ==========================================
 st.markdown(
     f'<div class="top-bar">🔥 {NOMBRE_ACADEMIA.upper()} • PROMO PREVENTA VERANO 2027: Separa tu vacante HOY con solo S/ 23.90 y te EXONERAMOS la matrícula. Desde el 1 de enero se cobrará matrícula regular.</div>',
     unsafe_allow_html=True
 )
 
-st.markdown(f'<div class="hero-badge">🤖 {NOMBRE_ACADEMIA} • Clases Full Prácticas (2x semana)</div>', unsafe_allow_html=True)
-st.markdown(f'<div class="hero-title">{NOMBRE_ACADEMIA}: Formación Tecnológica Real</div>', unsafe_allow_html=True)
-st.markdown(
-    '<div class="hero-sub">Aprender haciendo desde el día 1. Todos los programas incluyen <b>materiales en la mensualidad</b> y un <b>Proyecto Final</b>. En Robótica, cada alumno <b>se lleva un robot propio cada mes</b>.</div>',
-    unsafe_allow_html=True
-)
+col_logo, col_hero = st.columns([1, 3.2])
+with col_logo:
+    if os.path.exists(ARCHIVO_LOGO):
+        logo_b64 = cargar_img_html(ARCHIVO_LOGO, "")
+        st.markdown(
+            f'<img src="{logo_b64}" style="width:100%; max-width:210px; border-radius:16px; border:2px solid rgba(56,189,248,0.4); box-shadow:0 8px 25px rgba(0,0,0,0.6); display:block; margin:0 auto;">',
+            unsafe_allow_html=True
+        )
+with col_hero:
+    st.markdown(f'<div class="hero-badge">🤖 {NOMBRE_ACADEMIA} • Clases Full Prácticas (2x semana)</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="hero-title">{NOMBRE_ACADEMIA}: Formación Tecnológica Real</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="hero-sub">Aprender haciendo desde el día 1. Todos los programas incluyen <b>materiales en la mensualidad</b> y un <b>Proyecto Final</b>. En Robótica, cada alumno <b>se lleva un robot propio cada mes</b>.</div>',
+        unsafe_allow_html=True
+    )
+
+st.write("")
 
 # ==========================================
 # 2. PILARES DE CONFIANZA
@@ -332,7 +365,7 @@ st.divider()
 # ==========================================
 # 4. EJEMPLO DE HORARIOS (2 VECES X SEMANA)
 # ==========================================
-st.subheader("🗓️ Ejemplo de Horarios (2 veces por semana • 1 h 30 min cada clase)")
+st.subheader("🗓️ Horarios Disponibles (2 veces por semana • 1 h 30 min cada clase)")
 st.caption("Cada alumno asiste dos días a la semana en sesiones de 90 minutos 100% prácticas. Puedes elegir tu turno al confirmar por WhatsApp:")
 
 h1, h2, h3 = st.columns(3)
