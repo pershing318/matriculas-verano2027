@@ -10,7 +10,7 @@ import base64
 # CONFIGURACIÓN GENERAL (EDITABLE)
 # ==========================================
 NOMBRE_ACADEMIA = "Pershing Robots"
-NUMERO_WHATSAPP = "51999888777"  # <-- Cambia aquí por tu número real de WhatsApp (mantén el 51)
+NUMERO_WHATSAPP = "51918807368"  # <-- Cambia aquí por tu número real de WhatsApp (mantén el 51)
 NOMBRE_TITULAR_YAPE = "Pershing Robots"
 CLAVE_ADMIN = "tech2027"         # Contraseña del panel admin
 ARCHIVO_DB = "base_datos_alumnos.csv"
@@ -213,7 +213,7 @@ st.markdown("""
 # ==========================================
 CURSOS = {
     "🧊 Diseño e Impresión 3D": {
-        "tag": "DESDE 11 AÑOS • MÁS ACCESIBLE",
+        "tag": "DESDE 11 AÑOS • PROYECTO FINAL PARA LLEVAR",
         "img": cargar_img_html("impresion3d.jpg", "https://images.unsplash.com/photo-1631541909061-71e349d1f203?auto=format&fit=crop&w=900&q=80"),
         "resumen": "Modela tus propias creaciones en 3D desde cero y míralas cobrar vida en nuestras impresoras.",
         "precio_mes": "S/ 150 / mes",
@@ -223,12 +223,12 @@ CURSOS = {
             "Modelado 3D full práctico: personajes, llaveros, piezas y prototipos.",
             "Frecuencia: 2 veces por semana (1 h 30 min por clase).",
             "Materiales de impresión (filamentos) incluidos en la mensualidad.",
-            "Proyecto Final: Diseñas e imprimes tu propio prototipo completo para llevar a casa."
+            "Proyecto Final: Diseñas e imprimes tu propio prototipo completo y te lo llevas a casa."
         ],
         "requisitos": "Edad mínima: 11 años a más. Obligatorio contar con laptop propia (con mouse externo) para diseñar."
     },
     "🧠 Inteligencia Artificial": {
-        "tag": "TENDENCIA 2027",
+        "tag": "TENDENCIA 2027 • PROYECTO FINAL PARA LLEVAR",
         "img": cargar_img_html("ia.jpg", "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80"),
         "resumen": "Domina herramientas de IA generativa, creación de asistentes y automatización creativa.",
         "precio_mes": "S/ 230 / mes",
@@ -238,7 +238,7 @@ CURSOS = {
             "Ingeniería de prompts, creación de contenido inteligente y bots útiles.",
             "Frecuencia: 2 veces por semana (1 h 30 min por clase, full práctica).",
             "Guías digitales y recursos de clase incluidos en tu mensualidad.",
-            "Proyecto Final: Creación y presentación en vivo de tu propia solución con IA."
+            "Proyecto Final: Creas tu propia solución con IA y te la llevas lista y funcionando."
         ],
         "requisitos": "Edad mínima: 9 a 10 años a más. Laptop o PC con conexión estable a internet."
     },
@@ -253,12 +253,12 @@ CURSOS = {
             "¡Te llevas un robot funcional propio cada mes a tu casa!",
             "Frecuencia: 2 veces por semana (1 h 30 min por clase, 100% práctico).",
             "Todos los kits electrónicos, placas, cables y sensores incluidos en la mensualidad.",
-            "Proyecto Final: Exhibición y demostración en vivo de tu robot autónomo."
+            "Proyecto Final: Exhibición de tu robot autónomo y te lo llevas a casa."
         ],
         "requisitos": "Edad mínima: 9 a 10 años a más. No se requiere experiencia previa."
     },
     "🐍 Programación en Python": {
-        "tag": "NIVEL AVANZADO • FULL CÓDIGO",
+        "tag": "NIVEL AVANZADO • PROYECTO FINAL PARA LLEVAR",
         "img": cargar_img_html("python.jpg", "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"),
         "resumen": "Aprende el lenguaje de programación más demandado del mundo creando videojuegos y aplicaciones reales.",
         "precio_mes": "S/ 320 / mes",
@@ -268,7 +268,7 @@ CURSOS = {
             "Lógica real de programación, desarrollo de videojuegos, apps y automatización.",
             "Frecuencia: 2 veces por semana (1 h 30 min por clase, full práctica).",
             "Entornos configurados y material práctico incluidos en la mensualidad.",
-            "Proyecto Final: Lanzamiento y exposición de tu propio software o videojuego funcional."
+            "Proyecto Final: Desarrollas tu propio software o videojuego funcional y te lo llevas."
         ],
         "requisitos": "Edad mínima: 9 a 10 años a más. Laptop o PC con internet (Windows o Mac)."
     }
@@ -293,7 +293,7 @@ def cargar_registros() -> pd.DataFrame:
 # 1. BARRA DE URGENCIA Y HERO CON LOGO
 # ==========================================
 st.markdown(
-    f'<div class="top-bar">🔥 {NOMBRE_ACADEMIA.upper()} • PROMO PREVENTA VERANO 2027: Separa tu vacante HOY con solo S/ 23.90 y te EXONERAMOS la matrícula. Desde el 1 de enero se cobrará matrícula regular.</div>',
+    f'<div class="top-bar">🔥 {NOMBRE_ACADEMIA.upper()} • PROMO PREVENTA VERANO 2027: Separa tu vacante HOY con solo S/ 19.90 y te EXONERAMOS la matrícula. Desde el 1 de enero se cobrará matrícula regular.</div>',
     unsafe_allow_html=True
 )
 
@@ -309,7 +309,7 @@ with col_hero:
     st.markdown(f'<div class="hero-badge">🤖 {NOMBRE_ACADEMIA} • Clases Full Prácticas (2x semana)</div>', unsafe_allow_html=True)
     st.markdown(f'<div class="hero-title">{NOMBRE_ACADEMIA}: Formación Tecnológica Real</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="hero-sub">Aprender haciendo desde el día 1. Todos los programas incluyen <b>materiales en la mensualidad</b> y un <b>Proyecto Final</b>. En Robótica, cada alumno <b>se lleva un robot propio cada mes</b>.</div>',
+        '<div class="hero-sub">Aprender haciendo desde el día 1. Todos los cursos incluyen <b>materiales en la mensualidad</b> y un <b>Proyecto Final que se llevan a casa</b>. En Robótica, cada alumno <b>se lleva un robot propio cada mes</b>.</div>',
         unsafe_allow_html=True
     )
 
@@ -324,9 +324,9 @@ with t1:
 with t2:
     st.markdown('<div class="trust-card"><div class="trust-num">Full Práctica</div><div class="trust-label">Cero teoría aburrida</div></div>', unsafe_allow_html=True)
 with t3:
-    st.markdown('<div class="trust-card"><div class="trust-num">Matrícula S/ 0</div><div class="trust-label">Reservando hoy con S/ 23.90</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="trust-card"><div class="trust-num">Matrícula S/ 0</div><div class="trust-label">Reservando hoy con S/ 19.90</div></div>', unsafe_allow_html=True)
 with t4:
-    st.markdown('<div class="trust-card"><div class="trust-num">Proyecto Final</div><div class="trust-label">En los 4 programas</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="trust-card"><div class="trust-num">Proyecto Final</div><div class="trust-label">Todos lo terminan y se lo llevan</div></div>', unsafe_allow_html=True)
 
 st.write("")
 
@@ -426,7 +426,7 @@ with col_form:
         opcion_sel = st.radio(
             "Elige tu opción de ingreso *",
             [
-                "🔒 Separar vacante HOY con S/ 23.90 (Exonera matrícula + materiales incluidos)",
+                "🔒 Separar vacante HOY con S/ 19.90 (Exonera matrícula + materiales incluidos)",
                 "⚡ Matricularme ya (Pago completo del 1er mes + matrícula S/ 0)"
             ]
         )
@@ -438,10 +438,11 @@ with col_info:
     st.subheader("🛡️ Garantía y Beneficio Preventa")
     st.markdown("""
     <div class="garantia-box">
-        <p style="font-weight:700; color:#34d399; font-size:1.05rem;">Al reservar hoy con S/ 23.90:</p>
+        <p style="font-weight:700; color:#34d399; font-size:1.05rem;">Al reservar hoy con S/ 19.90:</p>
         <ul style="color:#e2e8f0; font-size:0.93rem; padding-left:18px;">
             <li><b>Matrícula 100% exonerada:</b> No pagas derecho de matrícula regular.</li>
             <li><b>Materiales incluidos:</b> Cada mensualidad ya cubre los materiales de clase.</li>
+            <li><b>Proyecto Final para llevar:</b> En los 4 cursos terminas tu proyecto y te lo llevas.</li>
             <li><b>Atención personalizada:</b> Confirmamos tu horario exacto por WhatsApp apenas envíes tu captura.</li>
         </ul>
     </div>
@@ -453,7 +454,7 @@ if boton_enviar:
     elif curso_sel == "🧊 Diseño e Impresión 3D" and edad < 11:
         st.error("⚠️ Para el curso de **Diseño e Impresión 3D** la edad mínima es de **11 años**.")
     else:
-        tipo_corto = "Reserva S/ 23.90 (Exonera Matrícula)" if "Separar" in opcion_sel else "Matrícula Directa Preventa"
+        tipo_corto = "Reserva S/ 19.90 (Exonera Matrícula)" if "Separar" in opcion_sel else "Matrícula Directa Preventa"
         guardar_registro({
             "Fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
             "Alumno": nombre.strip(),
@@ -470,7 +471,7 @@ if boton_enviar:
 
         c_pago1, c_pago2 = st.columns([2, 1])
         with c_pago1:
-            monto_texto = "S/ 23.90 (Reserva)" if "Separar" in opcion_sel else f"{CURSOS[curso_sel]['precio_mes']} (1er Mes)"
+            monto_texto = "S/ 19.90 (Reserva)" if "Separar" in opcion_sel else f"{CURSOS[curso_sel]['precio_mes']} (1er Mes)"
             st.info(
                 f"📲 **Paso final para validar tu vacante:**\n\n"
                 f"1. Realiza tu Yape o Plin de **{monto_texto}** al **{NUMERO_WHATSAPP[2:]}**.\n"
